@@ -6,3 +6,6 @@ __pycache__/
 # Skill environment files — never commit secrets
 skills/**/.env
 skills/**/scripts/.env
+
+# Tool environment files — never commit secrets
+tools/**/.env
