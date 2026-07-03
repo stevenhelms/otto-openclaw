@@ -1,0 +1,20 @@
+# ZeroClaw Tool Registry — master manifest.
+#
+# Discovery index for all ZeroClaw tools. Each entry points at a tool
+# directory under tools/ whose own manifest.yaml holds the full metadata.
+# CI validates that every registered path exists and its manifest loads.
+
+version: 1
+
+tools:
+  - id: surf_report
+    path: tools/surf_report
+    status: ready
+    summary: Key West coastal morning report (NOAA/NWS/FL511 + optional Google APIs).
+
+  # --- Planned -----------------------------------------------------------
+  # Future: FKAA / Cogsdale work-item pulls. See tools/work_items/README.md.
+  # - id: work_items_fkaa
+  #   path: tools/work_items/fkaa
+  #   status: planned
+  #   summary: Pull and triage FKAA work items.
