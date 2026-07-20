@@ -1,0 +1,21 @@
+{
+  "name": "get_surf_report",
+  "description": "Fetches the current surf, swell, and wind conditions for Key West.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "location": {
+        "type": "string",
+        "description": "The specific beach or coastal area to check.",
+        "default": "Key West"
+      }
+    }
+  },
+  "execution": {
+    "command": "/data/otto-openclaw/skills/py-manager/wrapper.sh",
+    "args": [
+      "/data/otto-openclaw/skills/key-west-surf-report/scripts/fetch_surf_report.py",
+      "{{location}}"
+    ]
+  }
+}

@@ -6,15 +6,26 @@ description: Resilient coastal monitoring for Key West using NOAA Harbor/Sand Ke
 # Key West Surf Report
 
 ## Instructions
-Use this skill when Steven asks for the "Surf Report," "Beach Conditions," or "How's the water in Key West?" 
+Use this skill when Steve asks for the "Surf Report," "Beach Conditions," or "How's the water in Key West?" 
 
 This skill implements a failover logic: if the primary Key West Harbor station is reporting suspect data, it automatically pivots to secondary offshore sensors (Sand Key/Peterson Key).
 
+Implements multi-station failover: primary Key West Harbor → secondary Airport → Sand Key offshore.
+The Google-backed sections (drive time, AQI, pollen) are silently skipped when no API key is set.
+
 ## Optimization
-This skill should be run as a **Cron Job** when possible to save session context tokens.
+Schedule as a cron job at 7:00 AM ET (`0 7 * * *`) to pre-fetch the report and store it
+so the morning's first message costs zero API round-trips and reduced session context.
 
 ## Usage
-uv run {baseDir}/scripts/fetch_surf_report.py
+
+"execution": {
+    "command": "/data/otto-openclaw/skills/py-manager/wrapper.sh",
+    "args": [
+      "/data/otto-openclaw/skills/key-west-surf-report/scripts/fetch_surf_report.py",
+      "{{location}}" 
+    ]
+}
 
 ## Logic & Tone
 - **Strategic Advice:** If the Flag Status is 🔴 RED, advise Steven to avoid the Atlantic side (Smathers Beach) and perhaps stick to the Gulf side or a pool.
@@ -23,3 +34,4 @@ uv run {baseDir}/scripts/fetch_surf_report.py
 
 ## Contextual Note
 Key West conditions are governed by the reef. Even if the 'Flag' is Green, always check the 'Wind' speed in the output to determine if the harbor will be choppy for paddleboarding.
+
