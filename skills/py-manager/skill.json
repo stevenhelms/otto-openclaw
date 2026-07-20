@@ -1,0 +1,26 @@
+{
+  "name": "py-manager",
+  "description": "Executes a specified Python script using the system's centralized Python virtual environment. Use this tool to run custom Python skills.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "script_path": {
+        "type": "string",
+        "description": "The absolute path to the Python script to execute (e.g., /data/otto-openclaw/skills/key-west-surf-report/scripts/fetch_surf_report.py)."
+      },
+      "args": {
+        "type": "string",
+        "description": "Optional space-separated arguments to pass to the script.",
+        "default": ""
+      }
+    },
+    "required": ["script_path"]
+  },
+  "execution": {
+    "command": "/data/otto-openclaw/skills/py-manager/wrapper.sh",
+    "args": [
+      "{{script_path}}",
+      "{{args}}"
+    ]
+  }
+}
