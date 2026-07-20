@@ -15,7 +15,7 @@ When invoked, `py-manager` passes the target script and any associated arguments
 ## Parameters
 
 *   **`script_path`** *(string, required)*: The absolute path to the `.py` script to be executed. 
-    *   *Example:* `/data/otto-openclaw/skills/key-west-surf-report/scripts/fetch_surf_report.py`
+    *   *Example:* `/data/otto-openclaw/skills/key-west-morning-report/scripts/fetch_morning_report.py`
 *   **`args`** *(string, optional)*: A space-separated list of arguments to pass directly to the target script during execution. Default is an empty string.
 
 ## Usage Guidelines for Agents
@@ -26,13 +26,13 @@ When invoked, `py-manager` passes the target script and any associated arguments
 
 ## Example Invocation
 
-To retrieve the daily coastal conditions using the surf report script, the tool call should be formatted as follows:
+To retrieve the daily coastal conditions using the morning report script, the tool call should be formatted as follows:
 
 ```json
 {
   "tool": "py-manager",
   "parameters": {
-    "script_path": "/data/otto-openclaw/skills/key-west-surf-report/scripts/fetch_surf_report.py",
+    "script_path": "/data/otto-openclaw/skills/key-west-morning-report/scripts/fetch_morning_report.py",
     "args": "--location 'Key West'"
   }
 }

@@ -6,7 +6,7 @@
     "properties": {
       "script_path": {
         "type": "string",
-        "description": "The absolute path to the Python script to execute (e.g., /data/otto-openclaw/skills/key-west-surf-report/scripts/fetch_surf_report.py)."
+        "description": "The absolute path to the Python script to execute (e.g., /data/otto-openclaw/skills/key-west-morning-report/scripts/fetch_morning_report.py)."
       },
       "args": {
         "type": "string",

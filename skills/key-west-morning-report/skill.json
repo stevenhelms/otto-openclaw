@@ -1,6 +1,6 @@
 {
-  "name": "get_surf_report",
-  "description": "Fetches the current surf, swell, and wind conditions for Key West.",
+  "name": "get_morning_report",
+  "description": "Fetches current Key West morning conditions: water temp, tides, wind, NWS advisories, waves, UV, roads, and air quality.",
   "parameters": {
     "type": "object",
     "properties": {
@@ -14,7 +14,7 @@
   "execution": {
     "command": "/data/otto-openclaw/skills/py-manager/wrapper.sh",
     "args": [
-      "/data/otto-openclaw/skills/key-west-surf-report/scripts/fetch_surf_report.py",
+      "/data/otto-openclaw/skills/key-west-morning-report/scripts/fetch_morning_report.py",
       "{{location}}"
     ]
   }

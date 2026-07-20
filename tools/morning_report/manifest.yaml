@@ -1,18 +1,19 @@
-# ZeroClaw tool manifest — Key West Morning Surf Report
-name: surf_report
-version: 1.0.0
+# ZeroClaw tool manifest — Key West Morning Report
+name: morning_report
+version: 2.0.0
 description: >-
-  Resilient Key West coastal morning report. Pulls NOAA Harbor/Sand Key water
-  temps and tides, NWS marine wind/outlook, FL511 US-1 incidents, and (when a
-  Google API key is present) drive time, air quality, and pollen. Fails over to
-  secondary offshore sensors when the primary Harbor station reports suspect data.
+  Resilient Key West coastal morning report. Pulls NOAA water temps and tides,
+  NWS current observations plus active advisories, modelled wave and UV data,
+  FL511 US-1 incidents, and (when a Google API key is present) drive time, air
+  quality, and pollen. Water temperature fails over CO-OPS -> NDBC -> Open-Meteo
+  -> seasonal average, rejecting observations older than two hours.
 
 # Concrete BaseTool subclass and its module.
 entrypoint: executor.py
-class: SurfReportTool
+class: MorningReportTool
 
 status: ready
-tags: [coastal, key-west, morning-report, noaa, nws]
+tags: [coastal, key-west, morning-report, noaa, nws, uv]
 
 # Suggested cron schedule (America/New_York) — 6:00 AM local, daily.
 # Run as a cron job when possible to save session context tokens.

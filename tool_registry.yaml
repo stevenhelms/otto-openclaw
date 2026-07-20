@@ -7,8 +7,8 @@
 version: 1
 
 tools:
-  - id: surf_report
-    path: tools/surf_report
+  - id: morning_report
+    path: tools/morning_report
     status: ready
     summary: Key West coastal morning report (NOAA/NWS/FL511 + optional Google APIs).
 

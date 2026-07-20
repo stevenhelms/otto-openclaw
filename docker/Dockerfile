@@ -4,7 +4,7 @@
 # and provides a generic entrypoint that runs a tool by directory name:
 #
 #     docker build -f docker/Dockerfile -t zeroclaw-tools .
-#     docker run --rm zeroclaw-tools surf_report
+#     docker run --rm zeroclaw-tools morning_report
 
 FROM python:3.11-slim
 
@@ -22,6 +22,6 @@ RUN pip install --no-cache-dir --upgrade pip \
     && find tools -name requirements.txt -exec pip install --no-cache-dir -r {} \;
 
 # Entrypoint: first arg is the tool directory name under tools/.
-# e.g. `docker run --rm zeroclaw-tools surf_report`
+# e.g. `docker run --rm zeroclaw-tools morning_report`
 ENTRYPOINT ["python", "-c", "import sys, runpy; runpy.run_path(f'tools/{sys.argv[1]}/executor.py', run_name='__main__')"]
-CMD ["surf_report"]
+CMD ["morning_report"]
