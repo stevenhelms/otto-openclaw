@@ -1,0 +1,6 @@
+# Runtime dependencies for fetch_morning_report.py.
+# beautifulsoup4 is pulled in via skills/common/otto_utils.py (FL511 scraping).
+requests>=2.31
+beautifulsoup4>=4.12
+googlemaps>=4.10
+python-dotenv>=1.0

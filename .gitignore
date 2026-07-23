@@ -3,6 +3,11 @@ __pycache__/
 *.pyc
 .DS_Store
 
+# Environment files — never commit secrets
+.env
+.env.*
+!.env.example
+
 # Skill environment files — never commit secrets
 skills/**/.env
 skills/**/scripts/.env
